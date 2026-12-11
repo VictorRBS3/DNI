@@ -10,6 +10,12 @@ public class DNI {
     public DNI(int number, char letter) {
         this.number = number;
         this.letter = letter;
+        char realLetter = letterForDni(number);
+        if (realLetter == letter) {
+            this.number = number;
+        } else {
+            this.number = -number;
+        }
     }
 
     public DNI(int number) {

@@ -5,16 +5,15 @@ public class DNI {
 
     public DNI() {
         this.number = 0;
+        this.letter = letterForDni(0);
     }
 
     public DNI(int number, char letter) {
-        this.number = number;
         this.letter = letter;
-        char realLetter = letterForDni(number);
-        if (realLetter == letter) {
+        if (letterForDni(number) == letter) {
             this.number = number;
         } else {
-            this.number = -number;
+            this.number = -Math.abs(number);
         }
     }
 
@@ -28,9 +27,8 @@ public class DNI {
         this.number = Integer.parseInt(numStr);
         this.letter = s.charAt(s.length() - 1);
 
-        char realLetter = letterForDni(number);
-        if (realLetter != letter) {
-            this.number = -number;
+        if (letterForDni(number) != letter) {
+            this.number = -Math.abs(number);
         }
     }
 
@@ -44,18 +42,17 @@ public class DNI {
 
     public void setNumber(int number) {
         this.number = number;
-        char realLetter = LETRAS[number % 23];
-        if (realLetter != letter) {
-            this.number = -this.number;
+        if (letterForDni(number) != letter) {
+            this.number = -Math.abs(number);
         }
     }
 
     public static char letterForDni(int number) {
-        return LETRAS[number % 23];
+        return LETRAS[Math.abs(number) % 23];
     }
 
     public static String nifForDni(int number) {
-        return ""+ number + letterForDni(number);
+        return Math.abs(number) + "" + letterForDni(number);
     }
 
     public boolean correctDni() {
@@ -64,10 +61,10 @@ public class DNI {
 
     @Override
     public String toString() {
-        return nifForDni(number);
+        return Math.abs(number) + "" + letter;
     }
 
     public String toFormattedString() {
-        return String.format("%,d",getNumber())  + "-" + getLetter();
+        return String.format("%,d", Math.abs(getNumber())) + "-" + getLetter();
     }
 }
